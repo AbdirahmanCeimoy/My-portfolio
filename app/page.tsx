@@ -1,52 +1,50 @@
 "use client"
 
+import { useState, useEffect } from "react"
+import Image from "next/image"
+import { Menu, X, Github, Linkedin, Facebook, MessageCircle, ExternalLink } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
-import { Github, Linkedin, Facebook, MessageCircle, ExternalLink, Menu, X } from "lucide-react"
-import Image from "next/image"
 import ContactForm from "@/components/contact-form"
 import ExperienceSection from "@/components/experience-section"
-import { technologies, projects, navLinks, socialLinks, contactInfo, experiences } from "@/lib/data"
-import { useState, useEffect } from "react"
+import {
+  technologies,
+  projects,
+  navLinks,
+  socialLinks,
+  contactInfo,
+} from "@/lib/data"
 
-export default function Portfolio() {
+export default function Page() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [currentProjectIndex, setCurrentProjectIndex] = useState(0)
 
-  const closeMobileMenu = () => setMobileMenuOpen(false)
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentProjectIndex((prev) => (prev + 1) % projects.length)
-    }, 5000)
-
-    return () => clearInterval(interval)
-  }, [])
-
-  const nextProject = () => {
-    setCurrentProjectIndex((prev) => (prev + 1) % projects.length)
-  }
-
-  const prevProject = () => {
-    setCurrentProjectIndex((prev) => (prev - 1 + projects.length) % projects.length)
-  }
-
   const currentProject = projects[currentProjectIndex]
-  const topImages = experiences.flatMap((e) => e.images || []).slice(0, 4)
+
+  const nextProject = () =>
+    setCurrentProjectIndex((p) => (p + 1) % projects.length)
+
+  const prevProject = () =>
+    setCurrentProjectIndex((p) => (p - 1 + projects.length) % projects.length)
 
   return (
-    <div className="min-h-screen bg-background w-full">
-      {/* Navigation */}
-      <nav className="fixed top-0 w-full bg-background backdrop-blur-sm border-b border-border z-50">
-        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-4">
-          <div className="flex items-center justify-between w-full">
-            <div className="relative w-14 h-14 md:w-16 md:h-16">
-              <Image src="/images/loga.png" alt="Ceymoy Logo" fill className="object-contain" priority />
+    <div className="min-h-screen bg-background">
+
+      {/* NAVBAR */}
+      <nav className="fixed top-0 w-full bg-background/80 backdrop-blur border-b border-border z-50">
+        <div className="mx-auto max-w-5xl px-4 py-4">
+          <div className="flex items-center justify-between">
+            <div className="relative w-14 h-14">
+              <Image src="/images/loga.png" alt="Logo" fill className="object-contain" />
             </div>
 
             <div className="hidden md:flex gap-6">
               {navLinks.map((link) => (
-                <a key={link.href} href={link.href} className="hover:text-primary transition-colors text-foreground">
+                <a
+                  key={link.href}
+                  href={link.href}
+                  className="text-foreground hover:text-primary transition-colors"
+                >
                   {link.label}
                 </a>
               ))}
@@ -54,61 +52,32 @@ export default function Portfolio() {
 
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              aria-pressed={mobileMenuOpen}
-              aria-label="Toggle menu"
-              className={`md:hidden p-2 rounded-lg transition-colors ${
-                mobileMenuOpen ? "text-primary-foreground shadow-lg" : "text-primary hover:bg-primary/10"
-              }`}
-              style={
-                mobileMenuOpen
-                  ? { backgroundImage: "linear-gradient(90deg, var(--color-primary), var(--color-secondary))" }
-                  : undefined
-              }
+              className="md:hidden p-2 rounded-lg"
             >
-              {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+              {mobileMenuOpen ? <X /> : <Menu />}
             </button>
           </div>
-        </div>
 
-        {mobileMenuOpen && (
-            <div
-              className="md:hidden fixed inset-0 z-40 animate-fade-in"
-              onClick={closeMobileMenu}
-              style={{ backgroundImage: "linear-gradient(180deg, var(--color-primary), var(--color-secondary))" }}
-            >
-              <div className="absolute top-4 right-4">
-                <button
-                  onClick={closeMobileMenu}
-                  aria-label="Close menu"
-                  className="p-2 rounded-lg text-primary-foreground bg-background/20 hover:bg-background/30 transition-colors"
-                >
-                  <X className="h-6 w-6" />
-                </button>
-              </div>
-
-              <div
-                className="flex flex-col items-center justify-center h-full space-y-4 px-8"
-                onClick={(e) => e.stopPropagation()}
+          <div
+            className={`md:hidden overflow-hidden transition-all duration-300 ${
+              mobileMenuOpen ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
+            }`}
+          >
+            {navLinks.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={() => setMobileMenuOpen(false)}
+                className="block px-4 py-3"
               >
-                {navLinks.map((link, index) => (
-                  <a
-                    key={link.href}
-                    href={link.href}
-                    onClick={closeMobileMenu}
-                    className="text-xl font-semibold hover:text-primary transition-all duration-300 text-foreground animate-fade-in-item hover:scale-105 text-center block"
-                    style={{ animationDelay: `${index * 100}ms`, transform: 'rotate(-6deg) translateY(6px)', transformOrigin: 'center' }}
-                  >
-                    {link.label}
-                  </a>
-                ))}
-              </div>
-            </div>
-          )}
+                {link.label}
+              </a>
+            ))}
+          </div>
+        </div>
       </nav>
 
-      
-
-      {/* Hero Section (full-bleed background, content aligned) */}
+      {/* HERO */}
       <section className="w-full pt-32 pb-16 md:pt-40 md:pb-24" id="home">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
@@ -166,24 +135,9 @@ export default function Portfolio() {
         </div>
       </section>
 
-      {/* Top Images Gallery */}
-      {/* <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12" id="gallery">
-        <div>
-          <div className="text-center mb-6">
-            <h2 className="text-sm font-semibold text-primary mb-2 tracking-wide uppercase">Gallery</h2>
-            <h3 className="text-2xl font-bold">Top Images</h3>
-          </div>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-            {topImages.map((src, i) => (
-              <div key={i} className="relative w-full h-40 rounded-xl overflow-hidden shadow-md">
-                <Image src={src} alt={`Gallery ${i + 1}`} fill className="object-cover" />
-              </div>
-            ))}
-          </div>
-        </div>
-      </section> */}
 
-      {/* Technologies Section */}
+      {/* TECHNOLOGIES */}
+       {/* Technologies Section */}
       <section className="bg-muted/50 py-6 md:py-10" id="technologies">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
@@ -206,8 +160,7 @@ export default function Portfolio() {
           </p>
         </div>
       </section>
-
-      {/* About Section */}
+       {/* About Section */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 md:py-24" id="about">
         <div className="grid md:grid-cols-2 gap-12 items-center">
           <div className="flex justify-center">
@@ -276,7 +229,7 @@ export default function Portfolio() {
         </div>
       </section>
 
-      {/* Experience Section */}
+      {/* EXPERIENCE */}
       <ExperienceSection />
 
       {/* Projects Section */}
@@ -378,7 +331,12 @@ export default function Portfolio() {
         </div>
       </section>
 
-      {/* Contact Section */}
+
+      
+
+
+
+     {/* Contact Section */}
       <section className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-16 md:py-24" id="contact">
         <div className="max-w-4xl mx-auto text-center space-y-8">
           <div>
@@ -436,6 +394,8 @@ export default function Portfolio() {
         </div>
       </section>
 
+
+
       {/* Footer */}
       <footer className="border-t border-border py-8">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center text-muted-foreground max-w-6xl">
@@ -444,6 +404,8 @@ export default function Portfolio() {
           </p>
         </div>
       </footer>
+    
+
     </div>
   )
 }

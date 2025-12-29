@@ -369,7 +369,7 @@ export default function Page() {
                 return (
                   <Button key={link.href} size="lg" asChild variant="outline" className="px-4">
                     <a href={link.href} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 group">
-                      <Icon className="h-5 w-5 text-muted-foreground transition-colors group-hover:text-primary" />
+                      <Icon className="h-5 w-5 text-muted-foreground transition-colors " />
                       <span className="text-sm">{link.label}</span>
                     </a>
                   </Button>

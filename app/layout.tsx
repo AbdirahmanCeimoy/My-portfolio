@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   description:
     "Full Stack Web Developer specializing in secure backends, modern frontends, and scalable web systems. Experienced in React, Next.js, PHP, Java Spring Boot, and database design.",
   icons: {
-    // icon: "/favicon.ico",
+    icon: "/logo.svg",
   },
     generator: 'v0.app'
 }
